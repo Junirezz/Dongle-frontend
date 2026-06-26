@@ -25,8 +25,6 @@ export default function EditProjectPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Only fetch project once the wallet is ready — avoids a silent skeleton→error
-  // when the user is disconnected.
   useEffect(() => {
     if (gate.state !== "ready") return;
 
@@ -51,7 +49,7 @@ export default function EditProjectPage() {
         }
       }
     };
-    fetchProject();
+    void fetchProject();
 
     return () => {
       active = false;
@@ -60,7 +58,6 @@ export default function EditProjectPage() {
 
   const pageClass = "min-h-screen pt-8 pb-24 bg-zinc-50 dark:bg-zinc-950";
 
-  // Wallet gate — show before attempting any project fetch
   if (gate.state !== "ready") {
     return (
       <main className={pageClass}>
